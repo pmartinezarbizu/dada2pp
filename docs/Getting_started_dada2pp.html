@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+
+<title>Working with dada2pp</title>
+
+<script type="text/javascript">
+window.onload = function() {
+  var imgs = document.getElementsByTagName('img'), i, img;
+  for (i = 0; i < imgs.length; i++) {
+    img = imgs[i];
+    // center an image if it is the only element of its parent
+    if (img.parentElement.childElementCount === 1)
+      img.parentElement.style.textAlign = 'center';
+  }
+};
+</script>
+
+<!-- Styles for R syntax highlighter -->
+<style type="text/css">
+   pre .operator,
+   pre .paren {
+     color: rgb(104, 118, 135)
+   }
+
+   pre .literal {
+     color: #990073
+   }
+
+   pre .number {
+     color: #099;
+   }
+
+   pre .comment {
+     color: #998;
+     font-style: italic
+   }
+
+   pre .keyword {
+     color: #900;
+     font-weight: bold
+   }
+
+   pre .identifier {
+     color: rgb(0, 0, 0);
+   }
+
+   pre .string {
+     color: #d14;
+   }
+</style>
+
+<!-- R syntax highlighter -->
+<script type="text/javascript">
+var hljs=new function(){function m(p){return p.replace(/&/gm,"&amp;").replace(/</gm,"&lt;")}function f(r,q,p){return RegExp(q,"m"+(r.cI?"i":"")+(p?"g":""))}function b(r){for(var p=0;p<r.childNodes.length;p++){var q=r.childNodes[p];if(q.nodeName=="CODE"){return q}if(!(q.nodeType==3&&q.nodeValue.match(/\s+/))){break}}}function h(t,s){var p="";for(var r=0;r<t.childNodes.length;r++){if(t.childNodes[r].nodeType==3){var q=t.childNodes[r].nodeValue;if(s){q=q.replace(/\n/g,"")}p+=q}else{if(t.childNodes[r].nodeName=="BR"){p+="\n"}else{p+=h(t.childNodes[r])}}}if(/MSIE [678]/.test(navigator.userAgent)){p=p.replace(/\r/g,"\n")}return p}function a(s){var r=s.className.split(/\s+/);r=r.concat(s.parentNode.className.split(/\s+/));for(var q=0;q<r.length;q++){var p=r[q].replace(/^language-/,"");if(e[p]){return p}}}function c(q){var p=[];(function(s,t){for(var r=0;r<s.childNodes.length;r++){if(s.childNodes[r].nodeType==3){t+=s.childNodes[r].nodeValue.length}else{if(s.childNodes[r].nodeName=="BR"){t+=1}else{if(s.childNodes[r].nodeType==1){p.push({event:"start",offset:t,node:s.childNodes[r]});t=arguments.callee(s.childNodes[r],t);p.push({event:"stop",offset:t,node:s.childNodes[r]})}}}}return t})(q,0);return p}function k(y,w,x){var q=0;var z="";var s=[];function u(){if(y.length&&w.length){if(y[0].offset!=w[0].offset){return(y[0].offset<w[0].offset)?y:w}else{return w[0].event=="start"?y:w}}else{return y.length?y:w}}function t(D){var A="<"+D.nodeName.toLowerCase();for(var B=0;B<D.attributes.length;B++){var C=D.attributes[B];A+=" "+C.nodeName.toLowerCase();if(C.value!==undefined&&C.value!==false&&C.value!==null){A+='="'+m(C.value)+'"'}}return A+">"}while(y.length||w.length){var v=u().splice(0,1)[0];z+=m(x.substr(q,v.offset-q));q=v.offset;if(v.event=="start"){z+=t(v.node);s.push(v.node)}else{if(v.event=="stop"){var p,r=s.length;do{r--;p=s[r];z+=("</"+p.nodeName.toLowerCase()+">")}while(p!=v.node);s.splice(r,1);while(r<s.length){z+=t(s[r]);r++}}}}return z+m(x.substr(q))}function j(){function q(x,y,v){if(x.compiled){return}var u;var s=[];if(x.k){x.lR=f(y,x.l||hljs.IR,true);for(var w in x.k){if(!x.k.hasOwnProperty(w)){continue}if(x.k[w] instanceof Object){u=x.k[w]}else{u=x.k;w="keyword"}for(var r in u){if(!u.hasOwnProperty(r)){continue}x.k[r]=[w,u[r]];s.push(r)}}}if(!v){if(x.bWK){x.b="\\b("+s.join("|")+")\\s"}x.bR=f(y,x.b?x.b:"\\B|\\b");if(!x.e&&!x.eW){x.e="\\B|\\b"}if(x.e){x.eR=f(y,x.e)}}if(x.i){x.iR=f(y,x.i)}if(x.r===undefined){x.r=1}if(!x.c){x.c=[]}x.compiled=true;for(var t=0;t<x.c.length;t++){if(x.c[t]=="self"){x.c[t]=x}q(x.c[t],y,false)}if(x.starts){q(x.starts,y,false)}}for(var p in e){if(!e.hasOwnProperty(p)){continue}q(e[p].dM,e[p],true)}}function d(B,C){if(!j.called){j();j.called=true}function q(r,M){for(var L=0;L<M.c.length;L++){if((M.c[L].bR.exec(r)||[null])[0]==r){return M.c[L]}}}function v(L,r){if(D[L].e&&D[L].eR.test(r)){return 1}if(D[L].eW){var M=v(L-1,r);return M?M+1:0}return 0}function w(r,L){return L.i&&L.iR.test(r)}function K(N,O){var M=[];for(var L=0;L<N.c.length;L++){M.push(N.c[L].b)}var r=D.length-1;do{if(D[r].e){M.push(D[r].e)}r--}while(D[r+1].eW);if(N.i){M.push(N.i)}return f(O,M.join("|"),true)}function p(M,L){var N=D[D.length-1];if(!N.t){N.t=K(N,E)}N.t.lastIndex=L;var r=N.t.exec(M);return r?[M.substr(L,r.index-L),r[0],false]:[M.substr(L),"",true]}function z(N,r){var L=E.cI?r[0].toLowerCase():r[0];var M=N.k[L];if(M&&M instanceof Array){return M}return false}function F(L,P){L=m(L);if(!P.k){return L}var r="";var O=0;P.lR.lastIndex=0;var M=P.lR.exec(L);while(M){r+=L.substr(O,M.index-O);var N=z(P,M);if(N){x+=N[1];r+='<span class="'+N[0]+'">'+M[0]+"</span>"}else{r+=M[0]}O=P.lR.lastIndex;M=P.lR.exec(L)}return r+L.substr(O,L.length-O)}function J(L,M){if(M.sL&&e[M.sL]){var r=d(M.sL,L);x+=r.keyword_count;return r.value}else{return F(L,M)}}function I(M,r){var L=M.cN?'<span class="'+M.cN+'">':"";if(M.rB){y+=L;M.buffer=""}else{if(M.eB){y+=m(r)+L;M.buffer=""}else{y+=L;M.buffer=r}}D.push(M);A+=M.r}function G(N,M,Q){var R=D[D.length-1];if(Q){y+=J(R.buffer+N,R);return false}var P=q(M,R);if(P){y+=J(R.buffer+N,R);I(P,M);return P.rB}var L=v(D.length-1,M);if(L){var O=R.cN?"</span>":"";if(R.rE){y+=J(R.buffer+N,R)+O}else{if(R.eE){y+=J(R.buffer+N,R)+O+m(M)}else{y+=J(R.buffer+N+M,R)+O}}while(L>1){O=D[D.length-2].cN?"</span>":"";y+=O;L--;D.length--}var r=D[D.length-1];D.length--;D[D.length-1].buffer="";if(r.starts){I(r.starts,"")}return R.rE}if(w(M,R)){throw"Illegal"}}var E=e[B];var D=[E.dM];var A=0;var x=0;var y="";try{var s,u=0;E.dM.buffer="";do{s=p(C,u);var t=G(s[0],s[1],s[2]);u+=s[0].length;if(!t){u+=s[1].length}}while(!s[2]);if(D.length>1){throw"Illegal"}return{r:A,keyword_count:x,value:y}}catch(H){if(H=="Illegal"){return{r:0,keyword_count:0,value:m(C)}}else{throw H}}}function g(t){var p={keyword_count:0,r:0,value:m(t)};var r=p;for(var q in e){if(!e.hasOwnProperty(q)){continue}var s=d(q,t);s.language=q;if(s.keyword_count+s.r>r.keyword_count+r.r){r=s}if(s.keyword_count+s.r>p.keyword_count+p.r){r=p;p=s}}if(r.language){p.second_best=r}return p}function i(r,q,p){if(q){r=r.replace(/^((<[^>]+>|\t)+)/gm,function(t,w,v,u){return w.replace(/\t/g,q)})}if(p){r=r.replace(/\n/g,"<br>")}return r}function n(t,w,r){var x=h(t,r);var v=a(t);var y,s;if(v){y=d(v,x)}else{return}var q=c(t);if(q.length){s=document.createElement("pre");s.innerHTML=y.value;y.value=k(q,c(s),x)}y.value=i(y.value,w,r);var u=t.className;if(!u.match("(\\s|^)(language-)?"+v+"(\\s|$)")){u=u?(u+" "+v):v}if(/MSIE [678]/.test(navigator.userAgent)&&t.tagName=="CODE"&&t.parentNode.tagName=="PRE"){s=t.parentNode;var p=document.createElement("div");p.innerHTML="<pre><code>"+y.value+"</code></pre>";t=p.firstChild.firstChild;p.firstChild.cN=s.cN;s.parentNode.replaceChild(p.firstChild,s)}else{t.innerHTML=y.value}t.className=u;t.result={language:v,kw:y.keyword_count,re:y.r};if(y.second_best){t.second_best={language:y.second_best.language,kw:y.second_best.keyword_count,re:y.second_best.r}}}function o(){if(o.called){return}o.called=true;var r=document.getElementsByTagName("pre");for(var p=0;p<r.length;p++){var q=b(r[p]);if(q){n(q,hljs.tabReplace)}}}function l(){if(window.addEventListener){window.addEventListener("DOMContentLoaded",o,false);window.addEventListener("load",o,false)}else{if(window.attachEvent){window.attachEvent("onload",o)}else{window.onload=o}}}var e={};this.LANGUAGES=e;this.highlight=d;this.highlightAuto=g;this.fixMarkup=i;this.highlightBlock=n;this.initHighlighting=o;this.initHighlightingOnLoad=l;this.IR="[a-zA-Z][a-zA-Z0-9_]*";this.UIR="[a-zA-Z_][a-zA-Z0-9_]*";this.NR="\\b\\d+(\\.\\d+)?";this.CNR="\\b(0[xX][a-fA-F0-9]+|(\\d+(\\.\\d*)?|\\.\\d+)([eE][-+]?\\d+)?)";this.BNR="\\b(0b[01]+)";this.RSR="!|!=|!==|%|%=|&|&&|&=|\\*|\\*=|\\+|\\+=|,|\\.|-|-=|/|/=|:|;|<|<<|<<=|<=|=|==|===|>|>=|>>|>>=|>>>|>>>=|\\?|\\[|\\{|\\(|\\^|\\^=|\\||\\|=|\\|\\||~";this.ER="(?![\\s\\S])";this.BE={b:"\\\\.",r:0};this.ASM={cN:"string",b:"'",e:"'",i:"\\n",c:[this.BE],r:0};this.QSM={cN:"string",b:'"',e:'"',i:"\\n",c:[this.BE],r:0};this.CLCM={cN:"comment",b:"//",e:"$"};this.CBLCLM={cN:"comment",b:"/\\*",e:"\\*/"};this.HCM={cN:"comment",b:"#",e:"$"};this.NM={cN:"number",b:this.NR,r:0};this.CNM={cN:"number",b:this.CNR,r:0};this.BNM={cN:"number",b:this.BNR,r:0};this.inherit=function(r,s){var p={};for(var q in r){p[q]=r[q]}if(s){for(var q in s){p[q]=s[q]}}return p}}();hljs.LANGUAGES.cpp=function(){var a={keyword:{"false":1,"int":1,"float":1,"while":1,"private":1,"char":1,"catch":1,"export":1,virtual:1,operator:2,sizeof:2,dynamic_cast:2,typedef:2,const_cast:2,"const":1,struct:1,"for":1,static_cast:2,union:1,namespace:1,unsigned:1,"long":1,"throw":1,"volatile":2,"static":1,"protected":1,bool:1,template:1,mutable:1,"if":1,"public":1,friend:2,"do":1,"return":1,"goto":1,auto:1,"void":2,"enum":1,"else":1,"break":1,"new":1,extern:1,using:1,"true":1,"class":1,asm:1,"case":1,typeid:1,"short":1,reinterpret_cast:2,"default":1,"double":1,register:1,explicit:1,signed:1,typename:1,"try":1,"this":1,"switch":1,"continue":1,wchar_t:1,inline:1,"delete":1,alignof:1,char16_t:1,char32_t:1,constexpr:1,decltype:1,noexcept:1,nullptr:1,static_assert:1,thread_local:1,restrict:1,_Bool:1,complex:1},built_in:{std:1,string:1,cin:1,cout:1,cerr:1,clog:1,stringstream:1,istringstream:1,ostringstream:1,auto_ptr:1,deque:1,list:1,queue:1,stack:1,vector:1,map:1,set:1,bitset:1,multiset:1,multimap:1,unordered_set:1,unordered_map:1,unordered_multiset:1,unordered_multimap:1,array:1,shared_ptr:1}};return{dM:{k:a,i:"</",c:[hljs.CLCM,hljs.CBLCLM,hljs.QSM,{cN:"string",b:"'\\\\?.",e:"'",i:"."},{cN:"number",b:"\\b(\\d+(\\.\\d*)?|\\.\\d+)(u|U|l|L|ul|UL|f|F)"},hljs.CNM,{cN:"preprocessor",b:"#",e:"$"},{cN:"stl_container",b:"\\b(deque|list|queue|stack|vector|map|set|bitset|multiset|multimap|unordered_map|unordered_set|unordered_multiset|unordered_multimap|array)\\s*<",e:">",k:a,r:10,c:["self"]}]}}}();hljs.LANGUAGES.r={dM:{c:[hljs.HCM,{cN:"number",b:"\\b0[xX][0-9a-fA-F]+[Li]?\\b",e:hljs.IMMEDIATE_RE,r:0},{cN:"number",b:"\\b\\d+(?:[eE][+\\-]?\\d*)?L\\b",e:hljs.IMMEDIATE_RE,r:0},{cN:"number",b:"\\b\\d+\\.(?!\\d)(?:i\\b)?",e:hljs.IMMEDIATE_RE,r:1},{cN:"number",b:"\\b\\d+(?:\\.\\d*)?(?:[eE][+\\-]?\\d*)?i?\\b",e:hljs.IMMEDIATE_RE,r:0},{cN:"number",b:"\\.\\d+(?:[eE][+\\-]?\\d*)?i?\\b",e:hljs.IMMEDIATE_RE,r:1},{cN:"keyword",b:"(?:tryCatch|library|setGeneric|setGroupGeneric)\\b",e:hljs.IMMEDIATE_RE,r:10},{cN:"keyword",b:"\\.\\.\\.",e:hljs.IMMEDIATE_RE,r:10},{cN:"keyword",b:"\\.\\.\\d+(?![\\w.])",e:hljs.IMMEDIATE_RE,r:10},{cN:"keyword",b:"\\b(?:function)",e:hljs.IMMEDIATE_RE,r:2},{cN:"keyword",b:"(?:if|in|break|next|repeat|else|for|return|switch|while|try|stop|warning|require|attach|detach|source|setMethod|setClass)\\b",e:hljs.IMMEDIATE_RE,r:1},{cN:"literal",b:"(?:NA|NA_integer_|NA_real_|NA_character_|NA_complex_)\\b",e:hljs.IMMEDIATE_RE,r:10},{cN:"literal",b:"(?:NULL|TRUE|FALSE|T|F|Inf|NaN)\\b",e:hljs.IMMEDIATE_RE,r:1},{cN:"identifier",b:"[a-zA-Z.][a-zA-Z0-9._]*\\b",e:hljs.IMMEDIATE_RE,r:0},{cN:"operator",b:"<\\-(?!\\s*\\d)",e:hljs.IMMEDIATE_RE,r:2},{cN:"operator",b:"\\->|<\\-",e:hljs.IMMEDIATE_RE,r:1},{cN:"operator",b:"%%|~",e:hljs.IMMEDIATE_RE},{cN:"operator",b:">=|<=|==|!=|\\|\\||&&|=|\\+|\\-|\\*|/|\\^|>|<|!|&|\\||\\$|:",e:hljs.IMMEDIATE_RE,r:0},{cN:"operator",b:"%",e:"%",i:"\\n",r:1},{cN:"identifier",b:"`",e:"`",r:0},{cN:"string",b:'"',e:'"',c:[hljs.BE],r:0},{cN:"string",b:"'",e:"'",c:[hljs.BE],r:0},{cN:"paren",b:"[[({\\])}]",e:hljs.IMMEDIATE_RE,r:0}]}};
+hljs.initHighlightingOnLoad();
+</script>
+
+
+
+<style type="text/css">
+body, td {
+   font-family: sans-serif;
+   background-color: white;
+   font-size: 13px;
+}
+
+body {
+  max-width: 800px;
+  margin: auto;
+  padding: 1em;
+  line-height: 20px;
+}
+
+tt, code, pre {
+   font-family: 'DejaVu Sans Mono', 'Droid Sans Mono', 'Lucida Console', Consolas, Monaco, monospace;
+}
+
+h1 {
+   font-size:2.2em;
+}
+
+h2 {
+   font-size:1.8em;
+}
+
+h3 {
+   font-size:1.4em;
+}
+
+h4 {
+   font-size:1.0em;
+}
+
+h5 {
+   font-size:0.9em;
+}
+
+h6 {
+   font-size:0.8em;
+}
+
+a:visited {
+   color: rgb(50%, 0%, 50%);
+}
+
+pre, img {
+  max-width: 100%;
+}
+pre {
+  overflow-x: auto;
+}
+pre code {
+   display: block; padding: 0.5em;
+}
+
+code {
+  font-size: 92%;
+  border: 1px solid #ccc;
+}
+
+code[class] {
+  background-color: #F8F8F8;
+}
+
+table, td, th {
+  border: none;
+}
+
+blockquote {
+   color:#666666;
+   margin:0;
+   padding-left: 1em;
+   border-left: 0.5em #EEE solid;
+}
+
+hr {
+   height: 0px;
+   border-bottom: none;
+   border-top-width: thin;
+   border-top-style: dotted;
+   border-top-color: #999999;
+}
+
+@media print {
+   * {
+      background: transparent !important;
+      color: black !important;
+      filter:none !important;
+      -ms-filter: none !important;
+   }
+
+   body {
+      font-size:12pt;
+      max-width:100%;
+   }
+
+   a, a:visited {
+      text-decoration: underline;
+   }
+
+   hr {
+      visibility: hidden;
+      page-break-before: always;
+   }
+
+   pre, blockquote {
+      padding-right: 1em;
+      page-break-inside: avoid;
+   }
+
+   tr, img {
+      page-break-inside: avoid;
+   }
+
+   img {
+      max-width: 100% !important;
+   }
+
+   @page :left {
+      margin: 15mm 20mm 15mm 10mm;
+   }
+
+   @page :right {
+      margin: 15mm 10mm 15mm 20mm;
+   }
+
+   p, h2, h3 {
+      orphans: 3; widows: 3;
+   }
+
+   h2, h3 {
+      page-break-after: avoid;
+   }
+}
+</style>
+
+
+
+</head>
+
+<body>
+<h1>Working with dada2pp</h1>
+
+<p>by <em>Pedro Martinez Arbizu</em></p>
+
+<blockquote>
+<p>&ldquo;This tutorial should be present
+<a href="https://github.com/pmartinezarbizu/dada2pp/wiki" target="_blank">here</a>&rdquo;</p>
+</blockquote>
+
+<h2>Starting point</h2>
+
+<p>You have analyzed your metabarcoding results with <a href="https://benjjneb.github.io/dada2/tutorial.html" target="_blank">dada2</a> (or other pipeline) and produced a
+ <em>OTU/ASV table</em>. This means you have ASVs (or OTUs) as lines and localities as columns.</p>
+
+<h2>Getting ready</h2>
+
+<p>install library from Github</p>
+
+<p><em>Windows users need <a href="https://cran.r-project.org/bin/windows/Rtools/index.html" target="_blank" >Rtools</a> installed to use devtools</em></p>
+
+<pre><code class="r">library(devtools)
+install_github(&quot;pmartinezarbizu/dada2pp&quot;)
+</code></pre>
+
+<p>load library</p>
+
+<pre><code class="r">library(dada2pp)
+</code></pre>
+
+<p>Load the example dataset <code>deepMeio</code>.
+This dataset contains the result of metabarcoding of deep-sea meiofauna.
+The amplified fragment was V1V2 from 18s. The dada2 AVS were blasted against GenBank and
+ some columns with statistic results were added (columns 1:8).
+ The number of reads on 19 stations is recorded on columns 9:27. Each line represents one ASV.</p>
+
+<pre><code class="r">data(deepMeio)
+</code></pre>
+
+<p>Inspect the dataset. </p>
+
+<pre><code class="r">summary(deepMeio)
+#&gt;       OTU             pident           qcovs             eval          
+#&gt;  Min.   :   1.0   Min.   : 81.05   Min.   : 27.00   Min.   :0.000e+00  
+#&gt;  1st Qu.: 250.8   1st Qu.: 93.73   1st Qu.:100.00   1st Qu.:0.000e+00  
+#&gt;  Median : 500.5   Median : 97.38   Median :100.00   Median :0.000e+00  
+#&gt;  Mean   : 500.5   Mean   : 95.80   Mean   : 99.29   Mean   :7.235e-39  
+#&gt;  3rd Qu.: 750.2   3rd Qu.: 98.90   3rd Qu.:100.00   3rd Qu.:0.000e+00  
+#&gt;  Max.   :1000.0   Max.   :100.00   Max.   :100.00   Max.   :7.110e-36  
+#&gt;                                                                        
+#&gt;      length            accn                 Group    
+#&gt;  Min.   : 97.0   AY449715:112   crustaceans    :376  
+#&gt;  1st Qu.:364.0   MF077759: 49   nematodes      :249  
+#&gt;  Median :365.0   KU200141: 38   cercozoans     :131  
+#&gt;  Mean   :365.2   JQ819754: 27   segmented_worms:103  
+#&gt;  3rd Qu.:368.0   MF077756: 25   flatworms      : 57  
+#&gt;  Max.   :479.0   KR081950: 24   ribbon_worms   : 17  
+#&gt;                  (Other) :725   (Other)        : 67  
+#&gt;                                            Species        loc1_1       
+#&gt;  Haplosporidian_parasite_of_Pandalus_platyceros:115   Min.   :    0.0  
+#&gt;  Parabradya_dilatata                           : 49   1st Qu.:    0.0  
+#&gt;  Cerviniella                                   : 38   Median :    0.0  
+#&gt;  Gaetanus_tenuispinus                          : 27   Mean   :  217.2  
+#&gt;  Stenocopiinae_sp._DZMB560                     : 25   3rd Qu.:    0.0  
+#&gt;  Halalaimus_sp._BC056                          : 24   Max.   :52630.0  
+#&gt;  (Other)                                       :722                    
+#&gt;      loc1_2            loc1_3             loc1_4            loc1_5       
+#&gt;  Min.   :    0.0   Min.   :     0.0   Min.   :    0.0   Min.   :    0.0  
+#&gt;  1st Qu.:    0.0   1st Qu.:     0.0   1st Qu.:    0.0   1st Qu.:    0.0  
+#&gt;  Median :    0.0   Median :     0.0   Median :    0.0   Median :    0.0  
+#&gt;  Mean   :  165.3   Mean   :   270.5   Mean   :  172.7   Mean   :  145.1  
+#&gt;  3rd Qu.:    0.0   3rd Qu.:     0.0   3rd Qu.:    0.0   3rd Qu.:    0.0  
+#&gt;  Max.   :67058.0   Max.   :187056.0   Max.   :47245.0   Max.   :59390.0  
+#&gt;                                                                          
+#&gt;      loc1_6            loc1_7             loc2_1            loc2_2        
+#&gt;  Min.   :    0.0   Min.   :     0.0   Min.   :    0.0   Min.   :     0.0  
+#&gt;  1st Qu.:    0.0   1st Qu.:     0.0   1st Qu.:    0.0   1st Qu.:     0.0  
+#&gt;  Median :    0.0   Median :     0.0   Median :    0.0   Median :     0.0  
+#&gt;  Mean   :  144.6   Mean   :   360.6   Mean   :  187.2   Mean   :   597.5  
+#&gt;  3rd Qu.:    0.0   3rd Qu.:     0.0   3rd Qu.:    0.0   3rd Qu.:     0.0  
+#&gt;  Max.   :33409.0   Max.   :252348.0   Max.   :18908.0   Max.   :586659.0  
+#&gt;                                                                           
+#&gt;      loc2_3            loc2_4          loc2_5             loc2_6       
+#&gt;  Min.   :    0.0   Min.   :    0   Min.   :     0.0   Min.   :    0.0  
+#&gt;  1st Qu.:    0.0   1st Qu.:    0   1st Qu.:     0.0   1st Qu.:    0.0  
+#&gt;  Median :    0.0   Median :    0   Median :     0.0   Median :    0.0  
+#&gt;  Mean   :  138.3   Mean   :  173   Mean   :   333.7   Mean   :  184.4  
+#&gt;  3rd Qu.:    0.0   3rd Qu.:    0   3rd Qu.:     0.0   3rd Qu.:    0.0  
+#&gt;  Max.   :61685.0   Max.   :36389   Max.   :264539.0   Max.   :47657.0  
+#&gt;                                                                        
+#&gt;      loc2_7             loc2_8            loc2_9            loc2_10       
+#&gt;  Min.   :     0.0   Min.   :    0.0   Min.   :     0.0   Min.   :    0.0  
+#&gt;  1st Qu.:     0.0   1st Qu.:    0.0   1st Qu.:     0.0   1st Qu.:    0.0  
+#&gt;  Median :     0.0   Median :    0.0   Median :     0.0   Median :    0.0  
+#&gt;  Mean   :   271.2   Mean   :  153.5   Mean   :   601.7   Mean   :  190.5  
+#&gt;  3rd Qu.:     0.0   3rd Qu.:    0.0   3rd Qu.:     0.0   3rd Qu.:    0.0  
+#&gt;  Max.   :219028.0   Max.   :24218.0   Max.   :581348.0   Max.   :26042.0  
+#&gt;                                                                           
+#&gt;     loc2_11            loc2_12       
+#&gt;  Min.   :     0.0   Min.   :    0.0  
+#&gt;  1st Qu.:     0.0   1st Qu.:    0.0  
+#&gt;  Median :     0.0   Median :    0.0  
+#&gt;  Mean   :   190.5   Mean   :  240.4  
+#&gt;  3rd Qu.:     0.0   3rd Qu.:    0.0  
+#&gt;  Max.   :102869.0   Max.   :50365.0  
+#&gt; 
+</code></pre>
+
+<p>Before you move on, it would be useful to declare some information on <code>gene</code> (fragment studied),
+<code>pip</code> (pipeline used) and <code>pr</code> (project name). This will help to consistent names for files and graphs.</p>
+
+<pre><code class="r">gene &lt;- &#39;V1V2&#39;
+pip &lt;- &#39;dada2&#39;
+pr &lt;- &#39;DeepMeio&#39; 
+</code></pre>
+
+<h2>Filter some ASVs</h2>
+
+<p>Produce a graph of fragment lengths</p>
+
+<pre><code class="r">mode &lt;- as.integer(names(which(table(deepMeio$length)==max(table(deepMeio$length)))))
+counts &lt;- max(table(deepMeio$length))
+plot(table(deepMeio$length),ylab=&#39;number of  ASVs&#39;,xlab=&#39;read length&#39;)
+text(mode,counts,labels=paste (mode, &#39;bp&#39;),pos = 4)
+</code></pre>
+
+<p><img src="data:image/png;base64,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" alt="plot of chunk unnamed-chunk-6"/></p>
+
+<p>Apply filters if needed:</p>
+
+<ul>
+<li>1.) remove ASVs shorter than (for instance) 300bp</li>
+</ul>
+
+<pre><code class="r">deepMeio &lt;- deepMeio[deepMeio$length&gt;=300,]
+</code></pre>
+
+<p>Other filter could be to remove ASV with query coverage <code>qcovs</code> is lower than (for instance) 90%.
+Try this:</p>
+
+<pre><code class="r">plot(table(deepMeio$qcovs))
+deepMeio &lt;- deepMeio[deepMeio$qcovs&gt;=90,]
+</code></pre>
+
+<ul>
+<li><p>2.) remove samples with very low number of reads if needed.</p>
+
+<p>First inspect number of reads per sample:</p></li>
+</ul>
+
+<pre><code class="r">apply(deepMeio[,9:27],FUN=sum,MARGIN=2)
+#&gt;  loc1_1  loc1_2  loc1_3  loc1_4  loc1_5  loc1_6  loc1_7  loc2_1  loc2_2  loc2_3 
+#&gt;  217197  165022  270478  172659  144809  144570  360581  187192  597474  138074 
+#&gt;  loc2_4  loc2_5  loc2_6  loc2_7  loc2_8  loc2_9 loc2_10 loc2_11 loc2_12 
+#&gt;  172961  333673  184402  271245  153528  601656  190548  190532  240087
+</code></pre>
+
+<p>As there is no sample with extremely low number of reads we keep all.</p>
+
+<p>Otherwise, to remove (for instance) sample loc1_2:</p>
+
+<pre><code class="r">deepMeio &lt;- deepMeio[,-which(names(deepMeio) == &#39;loc1_2&#39;)]
+</code></pre>
+
+<p>After applying all filters, check if any higher taxon group was left with 0 ASVs:</p>
+
+<pre><code class="r">table(deepMeio$Group)
+#&gt; 
+#&gt;         animals     ascomycetes        bivalves       bryozoans      cercozoans 
+#&gt;               7               1              12               4             130 
+#&gt;     crustaceans dinoflagellates      eukaryotes       flatworms      gastropods 
+#&gt;             375               2               4              56               6 
+#&gt;    gastrotrichs    golden_algae   hemichordates      hydrozoans         isopods 
+#&gt;               2               1               4               8               6 
+#&gt;    loriciferans       mesozoans       nematodes        protozoa    ribbon_worms 
+#&gt;               2               1             249               2              17 
+#&gt;   sea_cucumbers segmented_worms   solenogasters      spoonworms       tunicates 
+#&gt;               1             102               1               1               1 
+#&gt;     tusk_shells 
+#&gt;               1
+</code></pre>
+
+<p>This is not the case here. Otherwise remove the groups with 0 ASVs.
+To remove for instance group <code>mesozoans</code> (if it would have 0 ASVs):</p>
+
+<pre><code class="r">deepMeio &lt;- deepMeio[-which(deepMeio$Group == &#39;mesozoans&#39;),]
+</code></pre>
+
+<p>And then drop the level <code>mesozoans</code> from <code>Group</code>:</p>
+
+<pre><code class="r">deepMeio$Group &lt;- droplevels(deepMeio$Group)
+</code></pre>
+
+<h2>Clean up Genbank inconsistent classification</h2>
+
+<p>Column <code>Group</code> contains the higher taxon assignment for the AVS. How many are different groups are there?</p>
+
+<pre><code class="r">unique(deepMeio$Group)
+#&gt;  [1] segmented_worms crustaceans     ribbon_worms    nematodes      
+#&gt;  [5] isopods         cercozoans      hemichordates   hydrozoans     
+#&gt;  [9] bivalves        bryozoans       flatworms       gastrotrichs   
+#&gt; [13] gastropods      loriciferans    animals         protozoa       
+#&gt; [17] spoonworms      eukaryotes      ascomycetes     dinoflagellates
+#&gt; [21] mesozoans       sea_cucumbers   tunicates       tusk_shells    
+#&gt; [25] golden_algae    solenogasters  
+#&gt; 26 Levels: animals ascomycetes bivalves bryozoans cercozoans ... tusk_shells
+</code></pre>
+
+<p>At first glance we discover 3 inconsistencies:</p>
+
+<ul>
+<li>There is a group <code>crustaceans</code> but also a separate group <code>isopods</code> which are obviously also crustaceans.</li>
+<li>There is a separate group <code>animals</code></li>
+<li>There is a separate group <code>eukaryotes</code></li>
+</ul>
+
+<p>Assign the isopods to the group <code>crustaceans</code>:</p>
+
+<pre><code class="r">deepMeio[deepMeio$Group == &#39;isopods&#39;, &#39;Group&#39;] &lt;- &#39;crustaceans&#39;
+</code></pre>
+
+<p>Inspect which taxa are in the group <code>animals</code>:</p>
+
+<pre><code class="r">unique(deepMeio[deepMeio$Group == &#39;animals&#39;, &#39;Species&#39;])
+#&gt; [1] marine_Metazoa_environmental_sample  Haplogonaria_sp._&#39;schillingi&#39;_UJ2011
+#&gt; [3] Ascoparia_sp._UJ2011                 Nemertoderma_sp._SMNHUJ13330        
+#&gt; [5] Proporus_brochii                    
+#&gt; 598 Levels: Abyssonemertes_kajiharai ... Zonorhynchus_tvaerminnensis
+</code></pre>
+
+<p>Surprisingly <em>Haplogonaria</em>, <em>Ascoparia</em>, <em>Nemertoderma</em> and <em>Proporus</em> are all <code>flatworms</code>.</p>
+
+<p>Move these ASVs to <code>flatworms</code>:</p>
+
+<pre><code class="r">deepMeio[deepMeio$Species %in% c( &quot;Haplogonaria_sp._&#39;schillingi&#39;_UJ2011&quot;,
+ &quot;Ascoparia_sp._UJ2011&quot;, &quot;Nemertoderma_sp._SMNHUJ13330&quot;, &quot;Proporus_brochii&quot;), &#39;Group&#39;] &lt;- &#39;flatworms&#39;
+</code></pre>
+
+<p>check results with these two commands:</p>
+
+<pre><code class="r">unique(deepMeio[deepMeio$Group == &#39;animals&#39;, &#39;Species&#39;])
+unique(deepMeio[deepMeio$Group == &#39;flatworms&#39;, &#39;Species&#39;])
+</code></pre>
+
+<p>Inspect which taxa are in the group <code>eukaryotes</code>:</p>
+
+<pre><code class="r">unique(deepMeio[deepMeio$Group == &#39;eukaryotes&#39;, &#39;Species&#39;])
+#&gt; [1] Acantharia_sp._JD2012 Blastocystis_sp       Dinovorax_pyriformis 
+#&gt; 598 Levels: Abyssonemertes_kajiharai ... Zonorhynchus_tvaerminnensis
+</code></pre>
+
+<p>As none of the taxa is metazoan meiofauna we leave the group <code>eukaryotes</code> as it is.</p>
+
+<h2>Define your target group</h2>
+
+<p>Our study focus on free-living metazoan meiofauna. From the remaining groups there are some of them
+ which could be defined as contamination, others are benthic deep-sea organisms but not our
+ target metazoan meiofauna and only some groups are what we are looking for.
+ We define 3 groups <code>contamination</code>, <code>non_target</code> and <code>target</code>:</p>
+
+<pre><code class="r">contamination &lt;- c(&#39;animals&#39;, &#39;eukaryotes&#39;, &#39;dinoflagellates&#39;, &#39;ascomycetes&#39;,&#39;golden_algae&#39;) 
+
+non_target &lt;- c(&#39;cercozoans&#39;, &#39;hemichordates&#39;, &#39;hydrozoans&#39;, &#39;bryozoans&#39;, &#39;protozoa&#39;, &#39;mesozoans&#39;,
+&#39;sea_cucumbers&#39;, &#39;tunicates&#39;, &#39;tusk_shells&#39;, &#39;solenogasters&#39;)
+
+target &lt;- c(&#39;segmented_worms&#39;, &#39;crustaceans&#39;, &#39;ribbon_worms&#39;, &#39;nematodes&#39;, &#39;bivalves&#39;,
+&#39;flatworms&#39;, &#39;gastrotrichs&#39;, &#39;gastropods&#39;, &#39;loriciferans&#39;, &#39;spoonworms&#39;)
+</code></pre>
+
+<p>Use the function <code>stats.tt</code> to inspect your results and reduce your dataset to target taxa.</p>
+
+<ul>
+<li>x: your data.frame</li>
+<li>reads: the subset of columns containing the reads</li>
+<li>by: the column containing the grouping factor</li>
+<li>cont: the contamination levels</li>
+<li>non_target: the non target levels</li>
+</ul>
+
+<p>Everything that is not contamination or non_target is assumed to be target:</p>
+
+<pre><code class="r">stat &lt;- stats.tt(x=deepMeio,reads=deepMeio[,9:27],by=deepMeio$Group,cont=contamination,non_target=non_target)
+
+stat$stats
+#&gt;           total contamination non_target  target
+#&gt; n_taxa       25             5         10      10
+#&gt; n_reads 4736688          4463     238201 4494024
+#&gt; n_otus      996            10        153     833
+</code></pre>
+
+<p>We can see form the output of <code>stat$stats</code> that the target group has 10 taxa and retains
+ most of the reads (4.4 Million) and ASVs (n_otus = 836).</p>
+
+<p>Inspect the stat object: </p>
+
+<pre><code class="r">stat$cont
+stat$non_target
+stat$target
+</code></pre>
+
+<p>Write stats table to a file:</p>
+
+<pre><code class="r">write.table(stat$stats,file=paste(&#39;target.stats&#39;,gene,pip,pr,&#39;.csv&#39;,sep=&#39;_&#39;),sep=&#39;;&#39;,row.names=TRUE,col.names=NA)
+</code></pre>
+
+<p>Extract your target ASVs to new dataset:</p>
+
+<pre><code class="r">meio &lt;- stat$target.table
+</code></pre>
+
+<p>remove non used taxa from <code>Group</code></p>
+
+<pre><code class="r">meio$Group &lt;- droplevels(meio$Group)
+</code></pre>
+
+<h2>Create a color palette</h2>
+
+<p>Before we proceed with producing graphs it would be good to have consistent colors for the taxon groups in all the graphs.
+The function <code>pal2table()</code> creates a matching table of taxa to colors and symbols, so that you can
+assign same colors and symbols to your taxa consistently in all your graphs. 
+Check <code>?pal2table()</code> for more options and control.</p>
+
+<pre><code class="r">meiocol &lt;- pal2table(unique(meio$Group),pal=&#39;c25&#39;)
+</code></pre>
+
+<p>inspect the created object:</p>
+
+<pre><code class="r">meiocol
+#&gt;              class         col pch pch2
+#&gt; 1  segmented_worms     #6A3D9A  21   19
+#&gt; 2      crustaceans     #E31A1C  22   15
+#&gt; 3     ribbon_worms      green4  23   18
+#&gt; 4        nematodes dodgerblue2  24   17
+#&gt; 5         bivalves     #FF7F00  21   19
+#&gt; 6        flatworms       black  22   15
+#&gt; 7     gastrotrichs       gold1  23   18
+#&gt; 8       gastropods    skyblue2  24   17
+#&gt; 9     loriciferans     #FB9A99  21   19
+#&gt; 10      spoonworms  palegreen2  22   15
+</code></pre>
+
+<p>View the assigned colors and symbols:</p>
+
+<pre><code class="r">plot(meiocol)
+</code></pre>
+
+<p><img src="data:image/png;base64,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" alt="plot of chunk unnamed-chunk-28"/></p>
+
+<h2>Use your color palette</h2>
+
+<p>To use your color palette there is the function <code>match2table</code>. See <code>?match2table()</code> for details.</p>
+
+<pre><code class="r">t1 &lt;- table(meio$Group)
+or &lt;- order(t1,decreasing=TRUE)
+assign.col &lt;- match2table(names(t1[or]),meiocol,&#39;col&#39;)
+par(oma = c(4, 0, 0, 0),xpd=NA)
+barplot(t1[or], col=assign.col,las=2)
+</code></pre>
+
+<p><img src="data:image/png;base64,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" alt="plot of chunk unnamed-chunk-29"/></p>
+
+<h2>Create graph with number of reads and ASV per sample</h2>
+
+<p>The function <code>barp.table</code> will create the information needed to produce barplots.
+Inspect the results in <code>..$table</code>. See <code>?barp.table()</code> for more details.</p>
+
+<pre><code class="r">bp &lt;- barp.table(meio[,9:27],meio$Group,sum) 
+
+bp$table
+#&gt;                 loc1_1 loc1_2 loc1_3 loc1_4 loc1_5 loc1_6 loc1_7 loc2_1 loc2_2
+#&gt; segmented_worms  84789  17829 198831  58922  15534  57488 268652  26186 589704
+#&gt; crustaceans      31976  29999  38953  52515  26463  49545  57748  72473   1346
+#&gt; nematodes        20825  20086  16485  30147  17480  19406  15799  42937   2310
+#&gt; ribbon_worms     39465  85222   2984      4  75305     28   3940  27128      0
+#&gt; flatworms         2876   2249    566   4530   1937   8389    553   7275    497
+#&gt; bivalves            15   3478   5939   5948   2853      0   6917      0      0
+#&gt; gastropods           0    966    799      0    834      0   1002      0      0
+#&gt; gastrotrichs         0    713      0      6    594    413      0      0      0
+#&gt; loriciferans         0      0      0      0      0      0      0   2697      0
+#&gt; spoonworms           0      0      0      0      0      0      0      0      0
+#&gt;                 loc2_3 loc2_4 loc2_5 loc2_6 loc2_7 loc2_8 loc2_9 loc2_10
+#&gt; segmented_worms 119165  81186   5641  78599 223560  25156 585780   25333
+#&gt; crustaceans       6733  39513 299191  23023  29575  36536   3296   88878
+#&gt; nematodes         8101  24441   2910  38952   7374  18065   4708   30695
+#&gt; ribbon_worms       445     25  19841  20028     52  36415   2191   24045
+#&gt; flatworms          768   7058     70   4798    588   7747     28   11807
+#&gt; bivalves           629  10080    297      0    388   4437   1361       0
+#&gt; gastropods           0      0      0      0      0   1710      0       0
+#&gt; gastrotrichs         0      0      0   1262    136     50      0       0
+#&gt; loriciferans         0      0      0      0      0      0      0       0
+#&gt; spoonworms           0    432      0      0      0      0    174       0
+#&gt;                 loc2_11 loc2_12
+#&gt; segmented_worms  111286   17232
+#&gt; crustaceans       16360   89530
+#&gt; nematodes         18003  103450
+#&gt; ribbon_worms       6586      24
+#&gt; flatworms          3724    3598
+#&gt; bivalves            408       0
+#&gt; gastropods            0       0
+#&gt; gastrotrichs          0       0
+#&gt; loriciferans          0       0
+#&gt; spoonworms            0       0
+</code></pre>
+
+<p>Create the barplots (see <code>?plot.barp_table()</code> for details):</p>
+
+<pre><code class="r">plot(bp, &#39;dada2sum&#39;, pal2table=meiocol, ncol.leg=5,oma1=7)
+</code></pre>
+
+<p><img src="data:image/png;base64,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" alt="plot of chunk unnamed-chunk-31"/></p>
+
+</body>
+
+</html>
