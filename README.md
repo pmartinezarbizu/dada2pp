@@ -13,3 +13,6 @@ In your R session
 ```devtools::install_github("pmartinezarbizu/dada2pp")```
 
 That's it
+
+## Tutorial
+download the selfcontaining html pages in the /docs folder
