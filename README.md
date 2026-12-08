@@ -16,3 +16,8 @@ That's it
 
 ## Tutorial
 download the selfcontaining html pages in the /docs folder
+
+## Demo
+A demostration file with on how to use the dada2pp package
+to assess the number of ASVs per meiofauna Group using 
+the sequence data for the manuscript: „Thriving benthic communities beneath an Antarctic ice shelf“ Nature in review
