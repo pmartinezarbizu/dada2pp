@@ -18,6 +18,5 @@ That's it
 download the selfcontaining html pages in the /docs folder
 
 ## Demo
-A demostration file with on how to use the dada2pp package
-to assess the number of ASVs per meiofauna Group using 
-the sequence data for the manuscript: „Thriving benthic communities beneath an Antarctic ice shelf“ Nature in review
+Demonstration file: Using the dada2pp R package to assess ASV richness across meiofaunal groups,
+ based on the sequence data from the manuscript “Thriving benthic communities beneath an Antarctic Ice Shelf” (under review at Nature).
