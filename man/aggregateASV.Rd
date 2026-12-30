@@ -15,7 +15,7 @@ aggregateASV(x, by, other_str, other_num)
 }
 \description{
 Several ASVs will be assigned to same species name. This function aggregates ASVs according to a variable (species name, accession number etc) 
-Caution be sure than only aggregate relieable species assignments.
+Caution be sure than only aggregate reliable species assignments.
 }
 \examples{
 data(deepMeio)
@@ -24,7 +24,7 @@ grade <- ((deepMeio$pident) + 2*(deepMeio$qcovs))/3
 shortMeio <- deepMeio[grade>= 97,]
 # grade > 97 will give an indication of good species assignment
 # retrieve classification from WORMS
-tax_deepMeio <- taxFromWorms(shortMeio$Species)
+tax_deepMeio <- taxFromWorrms(shortMeio$Species)
 
 # aggregate ASVs  
 agg_tax_deepMeio <- aggregateASV(x=shortMeio[,9:ncol(shortMeio)], by=shortMeio$Species,other_str=tax_deepMeio[,2:6],other_num=shortMeio[,2:5])
