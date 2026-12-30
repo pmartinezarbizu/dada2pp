@@ -10,7 +10,7 @@ We include now the function taxFromWorrms which uses pakage worrms instead. Than
 
 In your R session
 
-```devtools::install_github("pmartinezarbizu/dada2pp")```
+```remotes::install_github("pmartinezarbizu/dada2pp")```
 
 That's it
 
