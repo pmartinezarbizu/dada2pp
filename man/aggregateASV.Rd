@@ -33,7 +33,7 @@ agg_tax_deepMeio_2 <- aggregateASV(x=shortMeio[,9:ncol(shortMeio)], by=shortMeio
 
 }
 \seealso{
-\code{\link{taxFromWorms}}
+\code{\link{taxFromWorrms}}
 }
 \author{
 Pedro Martinez Arbizu

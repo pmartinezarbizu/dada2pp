@@ -28,7 +28,7 @@
 #' agg_tax_deepMeio_2 <- aggregateASV(x=shortMeio[,9:ncol(shortMeio)], by=shortMeio$Species,other_num=shortMeio[,2:5])
 #' 
 #'@export  aggregateASV
-#'@seealso \code{\link{taxFromWorms}} 
+#'@seealso \code{\link{taxFromWorrms}} 
 #'
 
 aggregateASV <- function(x,by,other_str,other_num){ 
